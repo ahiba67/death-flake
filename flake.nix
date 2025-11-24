@@ -9,15 +9,15 @@
   outputs = { nixpkgs, ... } @ inputs:
   let
      pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-     pkgsold = inputs.nixpkgsveryold.legacyPackages.x86_64-linux
-  in
+     pkgsold = inputs.nixpkgsveryold.legacyPackages.x86_64-linux;
+  in {
 
     packages.x86_64-linux.hello = pkgs.hello;
 
     packages.x86_64-linux.default = pkgs.hello;
 
     devShells.x86_64-linux.default = pkgs.mkShell {
-    buildInputs - [pkgs.neovim pkgsold.vim ];
+    buildInputs = [pkgs.neovim pkgsold.vim ];
      };
 
   };
